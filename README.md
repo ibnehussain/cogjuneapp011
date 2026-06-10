@@ -99,7 +99,7 @@ The app will start at `http://127.0.0.1:5000`. If no `OWM_API_KEY` is set it run
 
 - An active [Azure subscription](https://azure.microsoft.com/free/)
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) installed and logged in (`az login`)
-- [Python 3.11+](https://www.python.org/downloads/) on the local machine
+- [Python 3.11+](https://www.python.org/downloads/) on the local machine (required to match the runtime selected in Azure; earlier versions may work for local development)
 
 ---
 
@@ -144,9 +144,9 @@ az webapp config set \
   --startup-file "gunicorn --bind=0.0.0.0 --timeout 600 app:app"
 ```
 
-> Add `gunicorn` to `requirements.txt` if it is not already present:
+> Add `gunicorn` to `requirements.txt` if it is not already present (check first to avoid duplicates):
 > ```bash
-> echo "gunicorn>=21.2" >> requirements.txt
+> grep -q "gunicorn" requirements.txt || echo "gunicorn>=21.2" >> requirements.txt
 > ```
 
 #### Step 5 – Deploy the Application Code
