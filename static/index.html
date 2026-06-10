@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+
+    <header>
+      <h1>Weather Dashboard</h1>
+    </header>
+
+    <main>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <form id="search-form" role="search">
+          <label for="city-input" class="sr-only">Enter city name</label>
+          <input
+            type="text"
+            id="city-input"
+            name="city"
+            placeholder="Enter city name..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="get-weather-btn">Get Weather</button>
+        </form>
+
+        <div class="unit-toggle">
+          <span>°C</span>
+          <label class="switch" for="unit-toggle">
+            <input type="checkbox" id="unit-toggle" />
+            <span class="slider"></span>
+          </label>
+          <span>°F</span>
+        </div>
+      </section>
+
+      <!-- Loading Indicator -->
+      <div id="loading" class="hidden" aria-live="polite">
+        <span class="spinner"></span>
+        <p>Fetching weather data...</p>
+      </div>
+
+      <!-- Error Message -->
+      <div id="error-message" class="error hidden" role="alert" aria-live="assertive"></div>
+
+      <!-- Current Weather Card -->
+      <section id="current-weather" class="weather-card hidden" aria-label="Current weather">
+        <div class="weather-header">
+          <div>
+            <h2 id="city-name"></h2>
+            <p id="weather-condition"></p>
+          </div>
+          <img id="weather-icon" src="" alt="" />
+        </div>
+
+        <div class="weather-stats">
+          <div class="stat">
+            <span class="stat-label">Temperature</span>
+            <span class="stat-value" id="temperature"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Feels Like</span>
+            <span class="stat-value" id="feels-like"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value" id="humidity"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Wind Speed</span>
+            <span class="stat-value" id="wind-speed"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Pressure</span>
+            <span class="stat-value" id="pressure"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Visibility</span>
+            <span class="stat-value" id="visibility"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section id="forecast-section" class="hidden" aria-label="5-day forecast">
+        <h3>5-Day Forecast</h3>
+        <div id="forecast-cards" class="forecast-grid">
+          <!-- Forecast cards injected by app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Data provided by <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
